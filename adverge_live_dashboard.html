@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adverge.ai — Live Campaign Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f5f7;--card:#ffffff;--surface:#fafafa;
+  --border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.14);
+  --violet:#5b3df5;--orange:#f97316;--cyan:#0891b2;
+  --teal:#00a86b;--red:#f03e3e;--amber:#f07d00;
+  --text:#1a1b1f;--text2:#3d3f4a;--muted:#6e717d;--muted2:#9295a0;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:32px 40px}
+.container{max-width:1400px;margin:0 auto}
+.header{margin-bottom:32px;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.title{font-family:"Syne",sans-serif;font-size:13px;color:var(--muted);font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px}
+.h1{font-family:"Syne",sans-serif;font-size:36px;font-weight:800;color:var(--text);letter-spacing:-0.02em;line-height:1.1;margin-bottom:8px}
+.sub{font-size:14px;color:var(--muted);font-style:italic}
+.live-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;background:var(--card);border:1px solid var(--border);border-radius:100px;font-family:"Syne",sans-serif;font-size:11px;font-weight:700;color:var(--teal);letter-spacing:0.06em;text-transform:uppercase}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.kpi:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.08)}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.kpi.violet::before{background:var(--violet)}
+.kpi.cyan::before{background:var(--cyan)}
+.kpi.teal::before{background:var(--teal)}
+.kpi.amber::before{background:var(--amber)}
+.kpi-label{font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);font-weight:600;margin-bottom:14px}
+.kpi-value{font-family:"Syne",sans-serif;font-size:42px;font-weight:800;letter-spacing:-0.03em;line-height:1;margin-bottom:6px}
+.kpi.violet .kpi-value{color:var(--violet)}
+.kpi.cyan .kpi-value{color:var(--cyan)}
+.kpi.teal .kpi-value{color:var(--teal)}
+.kpi.amber .kpi-value{color:var(--amber)}
+.kpi-sub{font-size:12px;color:var(--muted)}
+
+.section{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:24px}
+.section-title{font-family:"Syne",sans-serif;font-size:16px;font-weight:800;color:var(--text);margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.section-icon{font-size:18px}
+
+table{width:100%;border-collapse:collapse}
+thead th{font-family:"Syne",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);padding:10px 14px;text-align:left;border-bottom:2px solid var(--border)}
+tbody td{padding:12px 14px;border-bottom:1px solid var(--border);font-size:13px}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--surface)}
+.campaign-name{font-family:"Syne",sans-serif;font-weight:700;font-size:14px}
+.status-pill{display:inline-block;padding:3px 10px;border-radius:100px;font-family:"Syne",sans-serif;font-size:9px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase}
+.status-pill.active{background:rgba(0,168,107,0.12);color:var(--teal)}
+.status-pill.scheduled{background:rgba(240,125,0,0.12);color:var(--amber)}
+.num-mono{font-family:"Syne",sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+
+.funnel-row{display:grid;grid-template-columns:160px 1fr 80px;gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+.funnel-row:last-child{border-bottom:none}
+.funnel-label{font-family:"Syne",sans-serif;font-size:13px;font-weight:700}
+.funnel-bar-track{background:var(--surface);border-radius:6px;height:24px;overflow:hidden;position:relative}
+.funnel-bar-fill{height:100%;border-radius:6px;transition:width .8s ease}
+.funnel-value{font-family:"Syne",sans-serif;font-size:18px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+
+.warm-card{background:linear-gradient(135deg,rgba(0,168,107,0.06),rgba(0,168,107,0.02));border:1px solid rgba(0,168,107,0.2);border-radius:12px;padding:20px;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:12px}
+.warm-card:last-child{margin-bottom:0}
+.warm-info{flex:1}
+.warm-name{font-family:"Syne",sans-serif;font-size:16px;font-weight:800;margin-bottom:4px}
+.warm-co{font-size:12px;color:var(--muted);margin-bottom:8px}
+.warm-msg{font-size:13px;color:var(--text2);font-style:italic;line-height:1.5}
+.warm-status{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
+.warm-pill{padding:5px 12px;border-radius:100px;font-family:"Syne",sans-serif;font-size:9px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;background:rgba(0,168,107,0.15);color:var(--teal)}
+.warm-owner{font-size:11px;color:var(--muted)}
+
+.empty-state{text-align:center;padding:40px 20px;color:var(--muted);font-style:italic;font-size:13px}
+
+.refresh-btn{background:transparent;border:1px solid var(--border2);color:var(--muted);padding:8px 14px;border-radius:8px;font-family:"DM Sans",sans-serif;font-size:11px;font-weight:500;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:6px}
+.refresh-btn:hover{border-color:var(--violet);color:var(--violet)}
+
+.loading{text-align:center;padding:60px;color:var(--muted);font-family:"Syne",sans-serif;font-size:13px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase}
+
+@media (max-width: 900px) {
+  body{padding:20px 16px}
+  .h1{font-size:24px}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .kpi-value{font-size:32px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div>
+      <div class="title">Adverge.ai</div>
+      <h1 class="h1">Campaign Performance Dashboard</h1>
+      <div class="sub" id="updatedTime">Loading...</div>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center">
+      <div class="live-pill"><div class="live-dot"></div>Live data</div>
+      <button class="refresh-btn" onclick="loadData()">↻ Refresh</button>
+    </div>
+  </div>
+
+  <div id="content">
+    <div class="loading">Loading campaign data...</div>
+  </div>
+</div>
+
+<script>
+async function loadData() {
+  document.getElementById('content').innerHTML = '<div class="loading">Loading...</div>';
+  try {
+    const res = await fetch('./data.json?_=' + Date.now());
+    const data = await res.json();
+    render(data);
+  } catch (e) {
+    document.getElementById('content').innerHTML = '<div class="loading">Failed to load data.</div>';
+  }
+}
+
+function render(data) {
+  document.getElementById('updatedTime').textContent = 'Last updated: ' + data.lastUpdated + '  •  Synced from live trackers';
+
+  const c = data.campaigns;
+  const total = c.Mediavine.total + c['Snack Media'].total + c.Aditude.total;
+  const d1 = c.Mediavine.day1 + c['Snack Media'].day1 + c.Aditude.day1;
+  const d5 = c.Mediavine.day5 + c['Snack Media'].day5 + c.Aditude.day5;
+  const d10 = c.Mediavine.day10 + c['Snack Media'].day10 + c.Aditude.day10;
+  const d15 = c.Mediavine.day15 + c['Snack Media'].day15 + c.Aditude.day15;
+  const replied = c.Mediavine.replied + c['Snack Media'].replied + c.Aditude.replied;
+  const bounced = c.Mediavine.bounced + c['Snack Media'].bounced + c.Aditude.bounced;
+  const replyRate = d1 > 0 ? ((replied/d1)*100).toFixed(2) : '0.00';
+
+  let html = `
+    <div class="kpi-grid">
+      <div class="kpi violet"><div class="kpi-label">Total Outreach</div><div class="kpi-value">${total}</div><div class="kpi-sub">Across 3 campaigns</div></div>
+      <div class="kpi cyan"><div class="kpi-label">Day 1 Delivered</div><div class="kpi-value">${d1}</div><div class="kpi-sub">${Math.round(d1/total*100)}% of list</div></div>
+      <div class="kpi teal"><div class="kpi-label">Warm Replies</div><div class="kpi-value">${replied}</div><div class="kpi-sub">Action required</div></div>
+      <div class="kpi amber"><div class="kpi-label">Reply Rate</div><div class="kpi-value">${replyRate}%</div><div class="kpi-sub">vs 0.18% platform avg</div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span class="section-icon">📊</span>Campaign Breakdown</div>
+      <table>
+        <thead>
+          <tr><th>Campaign</th><th>Status</th><th>Total</th><th>Day 1</th><th>Day 5</th><th>Day 10</th><th>Day 15</th><th>Replies</th><th>Bounced</th></tr>
+        </thead>
+        <tbody>`;
+
+  ['Mediavine', 'Snack Media', 'Aditude'].forEach(name => {
+    const cd = c[name];
+    const statusClass = cd.status === 'ACTIVE' ? 'active' : 'scheduled';
+    html += `
+      <tr>
+        <td><span class="campaign-name" style="color:${cd.color}">${name}</span></td>
+        <td><span class="status-pill ${statusClass}">${cd.status}</span></td>
+        <td class="num-mono">${cd.total}</td>
+        <td class="num-mono">${cd.day1}</td>
+        <td class="num-mono">${cd.day5}</td>
+        <td class="num-mono">${cd.day10}</td>
+        <td class="num-mono">${cd.day15}</td>
+        <td class="num-mono" style="${cd.replied > 0 ? 'color:'+'var(--teal);font-weight:800':''}">${cd.replied}</td>
+        <td class="num-mono" style="${cd.bounced > 0 ? 'color:'+'var(--red)':''}">${cd.bounced}</td>
+      </tr>`;
+  });
+
+  html += `
+      <tr style="background:var(--surface);font-weight:800">
+        <td><span class="campaign-name">TOTAL</span></td>
+        <td></td>
+        <td class="num-mono">${total}</td>
+        <td class="num-mono">${d1}</td>
+        <td class="num-mono">${d5}</td>
+        <td class="num-mono">${d10}</td>
+        <td class="num-mono">${d15}</td>
+        <td class="num-mono">${replied}</td>
+        <td class="num-mono">${bounced}</td>
+      </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span class="section-icon">📉</span>Outreach Funnel</div>
+      ${[
+        ['Day 1 Outreach', d1, 'var(--violet)'],
+        ['Day 5 Follow-up', d5, 'var(--cyan)'],
+        ['Day 10 Follow-up', d10, 'var(--amber)'],
+        ['Day 15 Break-up', d15, 'var(--muted2)'],
+        ['Warm Replies', replied, 'var(--teal)'],
+      ].map(row => {
+        const pct = Math.max(2, Math.round(row[1]/d1*100));
+        return `<div class="funnel-row">
+          <div class="funnel-label" style="color:${row[2]}">${row[0]}</div>
+          <div class="funnel-bar-track"><div class="funnel-bar-fill" style="width:${pct}%;background:${row[2]}"></div></div>
+          <div class="funnel-value" style="color:${row[2]}">${row[1]}</div>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <div class="section">
+      <div class="section-title" style="color:var(--teal)"><span class="section-icon">🔥</span>Warm Leads — Action Required</div>`;
+
+  const allWarm = [];
+  Object.keys(c).forEach(name => {
+    c[name].warmLeads.forEach(l => allWarm.push({campaign:name, ...l}));
+  });
+
+  if (allWarm.length === 0) {
+    html += `<div class="empty-state">No warm leads yet — keep the pipeline running!</div>`;
+  } else {
+    allWarm.forEach(l => {
+      html += `
+        <div class="warm-card">
+          <div class="warm-info">
+            <div class="warm-name">${l.name}</div>
+            <div class="warm-co">${l.company} · ${l.email} · Replied ${l.repliedOn}</div>
+            <div class="warm-msg">"${l.msg}"</div>
+          </div>
+          <div class="warm-status">
+            <span class="warm-pill">${l.status}</span>
+            <span class="warm-owner">Owner: ${l.owner}</span>
+            <span class="warm-owner" style="font-weight:700">${l.campaign}</span>
+          </div>
+        </div>`;
+    });
+  }
+  html += `</div>`;
+
+  document.getElementById('content').innerHTML = html;
+}
+
+loadData();
+setInterval(loadData, 60000); // auto-refresh every 60 seconds
+</script>
+</body>
+</html>

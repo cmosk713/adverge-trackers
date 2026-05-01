@@ -1,0 +1,104 @@
+{
+  "lastUpdated": "April 30, 2026",
+  "campaigns": {
+    "Mediavine": {
+      "color": "#5b3df5",
+      "total": 442,
+      "day1": 426,
+      "day5": 427,
+      "day10": 235,
+      "day15": 97,
+      "replied": 2,
+      "bounced": 13,
+      "optedOut": 3,
+      "startDate": "Apr 15",
+      "endDate": "May 9",
+      "status": "ACTIVE",
+      "warmLeads": [
+        {
+          "name": "Carissa Pavlica",
+          "company": "TV Fanatic",
+          "email": "carissa@tvfanatic.com",
+          "repliedOn": "Day 5",
+          "msg": "Shoot me your pitch.",
+          "status": "Pitch Sent",
+          "owner": "Swapnil"
+        },
+        {
+          "name": "Jackie Lapin",
+          "company": "The Historic Traveler",
+          "email": "jackie@thehistorictraveler.com",
+          "repliedOn": "Day 5",
+          "msg": "Please advise what you are offering.",
+          "status": "Pitch Sent",
+          "owner": "Swapnil"
+        }
+      ],
+      "bouncesList": [
+        "jen@lovingessentialoils.com",
+        "kimberly@businesstechweekly.com",
+        "trung@neurosciencenews.com",
+        "uta.mosecker@vegconomist.com",
+        "paige@lastingredient.com",
+        "paris@pawzaar.com",
+        "april@allaboutromancetravel.com",
+        "meredith@backyardchickenproject.com",
+        "askus@bebrainfit.com",
+        "petra@emilycottontop.com",
+        "cameron@verified.org",
+        "max@dentaly.org",
+        "pr@realityblurred.com"
+      ],
+      "optedOutList": [
+        {
+          "email": "cepee@shehitrefresh.com",
+          "company": "She Hit Refresh"
+        },
+        {
+          "email": "deacon@wellkeptwallet.com",
+          "company": "Well Kept Wallet"
+        },
+        {
+          "email": "angie@thecountrychiccottage.net",
+          "company": "Country Chic Cottage"
+        }
+      ]
+    },
+    "Snack Media": {
+      "color": "#f97316",
+      "total": 40,
+      "day1": 15,
+      "day5": 0,
+      "day10": 0,
+      "day15": 0,
+      "replied": 0,
+      "bounced": 1,
+      "optedOut": 0,
+      "startDate": "Apr 29",
+      "endDate": "May 19",
+      "status": "ACTIVE",
+      "warmLeads": [],
+      "bouncesList": [
+        "harsh.sharma@insidesport.co"
+      ],
+      "optedOutList": []
+    },
+    "Aditude": {
+      "color": "#0891b2",
+      "total": 52,
+      "day1": 0,
+      "day5": 0,
+      "day10": 0,
+      "day15": 0,
+      "replied": 0,
+      "bounced": 0,
+      "optedOut": 0,
+      "startDate": "May 1",
+      "endDate": "May 20",
+      "status": "SCHEDULED",
+      "warmLeads": [],
+      "bouncesList": [],
+      "optedOutList": []
+    }
+  }
+}
